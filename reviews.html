@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akpabio Kufre - Reviews</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .profile-img {
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        section {
+            margin-bottom: 40px;
+        }
+        h2 {
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+        }
+        .center-img {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .back-to-home {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.back-to-home:hover {
+  background-color: #A72703;
+}
+
+.back-to-home:active {
+  transform: scale(0.98);
+}
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <img src="FB_IMG_1761396334976.jpg" alt="Profile Image" class="profile-img">
+        <h1>Reviews</h1>
+        <p>These are reviews from colleagues and clients</p>
+    </header>
+    <ol class="container">
+        <section id="reviews-list">
+            <h2>Client and Colleague Reviews</h2>
+            <ol>
+                <li class="center-img"><img src="IMG_20260121_131845.jpg" width="300" height="300" alt="Client A"></li>
+                <p><em><strong>Blessing, China</em></p>
+                <li class="center-img"><img src="IMG_20260121_131919.jpg" width="300" height="300" alt="Client A"></li>
+                <p><em><strong>Chidera, USA</em></p>
+                <li class="center-img"><img src="IMG_20260121_132003.jpg" width="300" height="300" alt="Client A"></li>
+                <p><em><strong>Matthew, Belgium</em></p>
+                <li class="center-img"><img src="IMG_20260121_132108.jpg" width="300" height="300" alt="Client A"></li>
+                <p><em><strong>Melissa, UK</em></p>
+                <li class="center-img"><img src="IMG_20260121_132133.jpg" width="300" height="300" alt="Client A"></li>
+                <p><em><strong>Emediong, Nigeria</em></p>
+                <li class="center-img"><img src="IMG_20260121_132202.jpg" width="300" height="300" alt="Client A"></li>
+                <p><em><strong>Ajogi, South Africa</em></p>
+                <li class="center-img"><img src="IMG_20260121_132231.jpg" width="300" height="300" alt="Client A"></li>
+                <p><em><strong>Shuga, Canada</em></p>
+            </ol>
+        </section>
+    </ol><br><br>
+        <a href="index.html" class="back-to-home">Back to Home</a>
+        <footer>
+                <p>&copy; 2024 Akpabio Kufre. All rights reserved.</p>
+        </footer>
+
+        <!-- Image modal/lightbox -->
+        <div id="img-modal" class="img-modal" aria-hidden="true">
+                <span class="img-modal-close" aria-label="Close">&times;</span>
+                <img class="img-modal-content" id="modal-img" alt="">
+                <div class="img-modal-caption" id="modal-caption"></div>
+        </div>
+
+        <script>
+        (function(){
+            function onReady(fn){ if(document.readyState!='loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+            onReady(function(){
+                var modal = document.getElementById('img-modal');
+                var modalImg = document.getElementById('modal-img');
+                var caption = document.getElementById('modal-caption');
+                var closeBtn = modal.querySelector('.img-modal-close');
+
+                // open modal when any page image is clicked (excluding the modal image itself)
+                document.querySelectorAll('img').forEach(function(img){
+                    if(img.id === 'modal-img') return;
+                    img.addEventListener('click', function(e){
+                        modal.classList.add('open');
+                        modal.setAttribute('aria-hidden','false');
+                        modalImg.src = this.src;
+                        modalImg.alt = this.alt || '';
+                        caption.textContent = this.alt || '';
+                    });
+                });
+
+                // close handlers
+                closeBtn.addEventListener('click', closeModal);
+                modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+
+                function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+            });
+        })();
+        </script>
+</body>
+</html>

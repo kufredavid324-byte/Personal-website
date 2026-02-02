@@ -1,0 +1,85 @@
+/* Mobile-first responsive stylesheet */
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+  color: #333;
+  line-height: 1.5;
+}
+header {
+  background-color: #007bff;
+  color: white;
+  text-align: center;
+  padding: 28px 16px;
+}
+.profile-img {
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+  margin: 0.5rem auto;
+}
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+section { margin-bottom: 24px; }
+h2 {
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 8px;
+}
+footer {
+  text-align: center;
+  padding: 16px;
+  background-color: #333;
+  color: white;
+}
+img { max-width: 100%; height: auto; display: block; }
+.center-img img { margin: 0 auto; }
+table { width: 100%; border-collapse: collapse; }
+table th, table td { padding: 8px; text-align: left; }
+
+/* Back to home button */
+.back-to-home {
+  display: inline-block;
+  padding: 10px 18px;
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: background-color 0.2s ease, transform 0.08s ease;
+}
+.back-to-home:hover { background-color: #0056b3; }
+.back-to-home:active { transform: scale(0.98); }
+
+/* Make download links stand out */
+a[download] { color: #007bff; text-decoration: none; }
+
+/* Larger layouts for tablets and desktops */
+@media (min-width: 768px) {
+  header { padding: 48px 20px; }
+  .profile-img { width: 150px; height: 150px; }
+  .container { padding: 24px; }
+}
+
+@media (min-width: 1024px) {
+  .container { max-width: 1100px; }
+  /* Example two-column layout for wider screens */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+}
+
+/* Image lightbox/modal */
+.img-modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85); align-items: center; justify-content: center; padding: 20px; }
+.img-modal.open { display: flex; }
+.img-modal-content { max-width: 96%; max-height: 96%; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.6); }
+.img-modal-close { position: absolute; right: 18px; top: 14px; color: #fff; font-size: 28px; font-weight: 700; cursor: pointer; }
+.img-modal-caption { margin-top: 12px; color: #ddd; text-align: center; font-size: 14px; }
+
+/* make profile and review images indicate they're clickable */
+.profile-img, .center-img img { cursor: zoom-in; }

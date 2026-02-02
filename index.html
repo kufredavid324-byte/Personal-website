@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akpabio Kufre - Personal Website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .profile-img {
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        section {
+            margin-bottom: 40px;
+        }
+        h2 {
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <img src="FB_IMG_1761396334976.jpg" alt="Profile Image" class="profile-img">
+        <h1>Akpabio Kufre</h1>
+        <p>Customer Service Representative</p>
+    </header>
+    
+    <div class="container">
+        <section id="about">
+            <h2>About Me</h2>
+            <p>Dedicated customer service professional with hands on experience in handling customer inquiries, resolving issues efficiently, and delivering positive customer experiences. Strong communicator with a problem-solving mindset, skilled in complaint resolution, customer engagement, and service excellence.</p>
+        </section>
+        
+        <section id="skills">
+            <h2>Skills</h2>
+            <table>
+                <tr>
+                    <th>Skills</th>
+                    <th>Rating</th>
+                </tr>
+                <tr>
+                    <td>Google Workspace</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>Written & Verbal Communication</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>Emotional Intelligence</td>
+                    <td>⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>Confidentiality & Discretion</td>
+                    <td>⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>Team Collaboration</td>
+                    <td>⭐⭐⭐⭐</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="reviews">
+            <h2>Reviews</h2>
+            <p>This is a compilation of reviews from clients and colleagues.</p>
+            <a href="reviews.html">View Reviews</a>
+        </section>
+    </div>
+    
+    <footer>
+        <nav>
+            <a href="CV.html" style="color: white; margin: 0 10px;">CV Download</a>
+            <a href="contact.html" style="color: white; margin: 0 10px;">Contact</a>
+        </nav>
+        <p>&copy; 2026 Akpabio Kufre. All rights reserved.</p>
+    </footer>
+        <!-- Image modal/lightbox -->
+        <div id="img-modal" class="img-modal" aria-hidden="true">
+                <span class="img-modal-close" aria-label="Close">&times;</span>
+                <img class="img-modal-content" id="modal-img" alt="">
+                <div class="img-modal-caption" id="modal-caption"></div>
+        </div>
+
+        <script>
+        (function(){
+            function onReady(fn){ if(document.readyState!='loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+            onReady(function(){
+                var modal = document.getElementById('img-modal');
+                var modalImg = document.getElementById('modal-img');
+                var caption = document.getElementById('modal-caption');
+                var closeBtn = modal.querySelector('.img-modal-close');
+
+                document.querySelectorAll('img').forEach(function(img){
+                    if(img.id === 'modal-img') return;
+                    img.addEventListener('click', function(e){
+                        modal.classList.add('open');
+                        modal.setAttribute('aria-hidden','false');
+                        modalImg.src = this.src;
+                        modalImg.alt = this.alt || '';
+                        caption.textContent = this.alt || '';
+                    });
+                });
+
+                closeBtn.addEventListener('click', closeModal);
+                modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+                function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+            });
+        })();
+        </script>
+</body>
+</html>
